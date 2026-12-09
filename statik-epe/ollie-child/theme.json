@@ -1,0 +1,168 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"palette": [
+				{
+					"color": "#0066B1",
+					"name": "EPE Blau",
+					"slug": "epe-blue"
+				},
+				{
+					"color": "#00497F",
+					"name": "EPE Blau dunkel",
+					"slug": "epe-blue-deep"
+				},
+				{
+					"color": "#00395F",
+					"name": "EPE Blau tief",
+					"slug": "epe-blue-darkest"
+				},
+				{
+					"color": "#E6F2FA",
+					"name": "EPE Blau hell",
+					"slug": "epe-blue-pale"
+				},
+				{
+					"color": "#B8D2E5",
+					"name": "EPE Linie",
+					"slug": "epe-line"
+				},
+				{
+					"color": "#1B1F27",
+					"name": "EPE Text",
+					"slug": "epe-text"
+				},
+				{
+					"color": "#B3261E",
+					"name": "EPE Akzentrot",
+					"slug": "epe-accent"
+				},
+				{
+					"color": "#FFFFFF",
+					"name": "Weiß",
+					"slug": "white"
+				},
+				{
+					"color": "#d4ff1f",
+					"name": "signalgruen",
+					"slug": "custom-signalgruen"
+				},
+				{
+					"color": "#b7d92b",
+					"name": "hellgruen",
+					"slug": "custom-hellgruen"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "1120px",
+			"wideSize": "1120px"
+		},
+		"spacing": {
+			"spacingSizes": [
+				{
+					"name": "XS",
+					"size": "0.5rem",
+					"slug": "10"
+				},
+				{
+					"name": "S",
+					"size": "1rem",
+					"slug": "20"
+				},
+				{
+					"name": "M",
+					"size": "1.5rem",
+					"slug": "30"
+				},
+				{
+					"name": "L",
+					"size": "2.5rem",
+					"slug": "40"
+				},
+				{
+					"name": "XL",
+					"size": "clamp(2.5rem, 6vw, 5rem)",
+					"slug": "50"
+				}
+			],
+			"units": [
+				"px",
+				"em",
+				"rem",
+				"%",
+				"vw"
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"fontFamily": "\"Source Sans 3\", \"Segoe UI\", system-ui, sans-serif",
+					"name": "Source Sans 3",
+					"slug": "source-sans-3"
+				},
+				{
+					"fontFamily": "\"IBM Plex Mono\", ui-monospace, Consolas, monospace",
+					"name": "IBM Plex Mono",
+					"slug": "ibm-plex-mono"
+				}
+			]
+		}
+	},
+	"styles": {
+		"blocks": {
+			"core/navigation": {
+				"typography": {
+					"fontSize": "1rem"
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontWeight": "700"
+				}
+			}
+		},
+		"color": {
+			"background": "#FFFFFF",
+			"text": "#1B1F27"
+		},
+		"css": "/* .epe-kachel:hover,\n.epe-kachel:focus-within {\n  background-color: #f4f4f4 !important;\n}\n*/\n\n.epe-kachel {\n  transition: transform .25s ease .1s, background-color .25s ease .1s;\n}\n.epe-kachel:hover,\n.epe-kachel:focus-within {\n  transform: translateY(-6px);\n  background-color: #F6F6F6 !important;\n}\n@media (prefers-reduced-motion: reduce) {\n  .epe-kachel { transition: none; }\n  .epe-kachel:hover,\n  .epe-kachel:focus-within { transform: none; }\n}\n\n/* Raster in hero and page headings: layered background/repeat is not a native block color setting. */\n.epe-grid, .epe-page-head {\n  background-image: linear-gradient(#B8D2E5 1px, transparent 1px), linear-gradient(90deg, #B8D2E5 1px, transparent 1px);\n  background-size: 100% 40px, 40px 100%;\n}\n\n/* Approved card lift: native block settings do not expose this hover transform. */\n.epe-tile { transition: transform 0.16s ease; }\n.epe-tile:hover { transform: translateY(-2px); }\n@media (prefers-reduced-motion: reduce) { .epe-tile { transition: none; } }\n/* Keep links legible against the deep-blue header and footer. */\n.wp-block-template-part .wp-block-navigation a, .wp-block-template-part a { color: #FFFFFF; }",
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "#00497F"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--source-sans-3)"
+				}
+			},
+			"link": {
+				":focus": {
+					"color": {
+						"text": "var(--wp--preset--color--epe-line)"
+					}
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--epe-line)"
+					}
+				},
+				"color": {
+					"text": "var(--wp--preset--color--epe-blue-pale)"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				}
+			}
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--source-sans-3)",
+			"fontSize": "1.0625rem",
+			"lineHeight": "1.65"
+		}
+	}
+}
