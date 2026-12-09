@@ -1,59 +1,104 @@
 msgid ""
-msgstr ""
-"Project-Id-Version: Add footer with infos 0.5\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 17:11+0000\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Language: de_DE\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Mammouth\n"
+msgstr "Project-Id-Version: Add footer with infos 0.6\\nReport-Msgid-Bugs-To: \\nPOT-Creation-Date: 2026-12-09 06:57+0000\\nPO-Revision-Date: 2026-12-09 06:57+0000\\nLast-Translator: \\nLanguage-Team: German\\nLanguage: de_DE\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=2; plural=(n != 1);\\nX-Domain: add-footer-with-infos\\nX-Generator: Mammouth\\n"
 
+#: add-footer-with-infos.php:345 add-footer-with-infos.php:347
 msgid "Photo: event organizer"
 msgstr "Foto: Veranstalter"
+
+#: add-footer-with-infos.php:349
 msgid "More information about the photo:"
 msgstr "Mehr Informationen zum Foto:"
+
+#: add-footer-with-infos.php:354
 msgid "More information on the following website"
 msgstr "Mehr Infos auf der folgenden Website"
+
+#: add-footer-with-infos.php:359
 msgid "More posts about this topic"
 msgstr "Weitere Beiträge zu diesem Thema"
-#. translators: %s: event category name.
+
+#. translators: %s is replaced by the event category name.
+#: add-footer-with-infos.php:366
 msgid "More events: %s"
 msgstr "Weitere Veranstaltungen: %s"
+
+#: add-footer-with-infos.php:494
 msgid "Footer links"
 msgstr "Footer-Links"
+
+#: add-footer-with-infos.php:539
 msgid "Move box below the editor"
 msgstr "Box unter den Editor verschieben"
+
+#: add-footer-with-infos.php:539
 msgid "Move box to the sidebar"
 msgstr "Box in die Seitenleiste verschieben"
+
+#: add-footer-with-infos.php:542
+msgid "Changing the position reloads the editor. Save your work first; unsaved Gutenberg changes may be lost."
+msgstr "Wenn Sie die Position ändern, wird der Editor neu geladen. Speichern Sie Ihre Arbeit vorher; nicht gespeicherte Gutenberg-Änderungen können verloren gehen."
+
+#: add-footer-with-infos.php:544
 msgid "External link"
 msgstr "Externer Link"
+
+#: add-footer-with-infos.php:545
 msgid "https://www.example.com"
 msgstr "https://www.beispiel.de"
+
+#: add-footer-with-infos.php:546
 msgid "Displayed as “More information on the following website”."
-msgstr "Wird als \"Mehr Infos auf der folgenden Website\" angezeigt."
+msgstr "Wird als „Mehr Infos auf der folgenden Website“ angezeigt."
+
+#: add-footer-with-infos.php:549
 msgid "Tag - internal link (il)"
-msgstr "Schlagwort - interner Link (il)"
+msgstr "Schlagwort – interner Link (il)"
+
+#: add-footer-with-infos.php:551 add-footer-with-infos.php:564
 msgid "— none —"
 msgstr "— keines —"
+
+#: add-footer-with-infos.php:558
 msgid "Links to the tag page, e.g. tag/exhibition/. The domain is adjusted automatically."
 msgstr "Verlinkt auf die Schlagwort-Seite, z. B. tag/ausstellung/. Die Domain wird automatisch angepasst."
+
+#: add-footer-with-infos.php:561
 msgid "Event category (vl)"
 msgstr "Veranstaltungskategorie (vl)"
+
+#: add-footer-with-infos.php:571
 msgid "Taxonomy:"
 msgstr "Taxonomie:"
-msgid "art-and-culture"
-msgstr "kunst-und-kultur"
-msgid "No event taxonomy found. Please enter the slug manually (e.g. art-and-culture) or adjust fuss_event_taxonomy()."
-msgstr "Keine Veranstaltungs-Taxonomie gefunden. Bitte den Slug manuell eintragen (z. B. kunst-und-kultur) oder fuss_event_taxonomy() anpassen."
+
+#: add-footer-with-infos.php:573
+msgid "The configured event taxonomy is not registered. Event-category links are unavailable."
+msgstr "Die konfigurierte Veranstaltungstaxonomie ist nicht registriert. Links zu Veranstaltungskategorien sind nicht verfügbar."
+
+#: add-footer-with-infos.php:647
+msgid "Invalid post."
+msgstr "Ungültiger Beitrag."
+
+#: add-footer-with-infos.php:655
+msgid "You are not allowed to change this metabox setting."
+msgstr "Sie sind nicht berechtigt, diese Metabox-Einstellung zu ändern."
+
+#: add-footer-with-infos.php:685
 msgid "Footer plugin"
 msgstr "Fußbereich-Plugin"
+
+#: add-footer-with-infos.php:688
 msgid "Footer metabox position"
 msgstr "Position der Fußbereich-Metabox"
+
+#: add-footer-with-infos.php:691
 msgid "Right in the sidebar"
 msgstr "Rechts in der Seitenleiste"
+
+#: add-footer-with-infos.php:692
 msgid "Below the editor"
 msgstr "Unterhalb des Editors"
-msgid "Applies to events and posts."
-msgstr "Gilt für Veranstaltungen und Beiträge."
+
+#, fuzzy
+#: add-footer-with-infos.php:694
+msgid "Applies to supported events and posts."
+msgstr "Gilt für unterstützte Veranstaltungen und Beiträge."

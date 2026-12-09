@@ -1,0 +1,17 @@
+.afwi-switch {
+	margin: 0 0 8px;
+	text-align: right;
+}
+
+.afwi-reload-note {
+	margin: 0 0 12px;
+}
+
+.afwi-field-description {
+	display: block;
+	margin-top: 4px;
+}
+
+.afwi-taxonomy-warning {
+	color: #b32d2e;
+}
