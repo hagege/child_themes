@@ -5,7 +5,7 @@ Donate link:
 Contributors: @hage
 Tags: Block Theme, Header, shrink, breakpoint, off-canvas
 Requires at least: 
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.6.0
 License: GPLv2
