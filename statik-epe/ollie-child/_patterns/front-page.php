@@ -5,16 +5,16 @@
  * Inserter: no
  */
 ?>
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|10","bottom":"var:preset|spacing|10"}}},"backgroundColor":"epe-blue","textColor":"white","layout":{"type":"constrained"}} -->
-<div class="wp-block-group has-white-color has-epe-blue-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10)"><!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
+<!-- wp:group {"backgroundColor":"epe-blue-darkest","textColor":"white","layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-white-color has-epe-blue-darkest-background-color has-text-color has-background"><!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center"><a href="https://wpsandbox.wordpress.net/kontakt/">Kontakt</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"metadata":{"patternName":"ollie-child/home-hero","name":"Startseite – Hero","categories":["epe"]},"align":"full","style":{"color":{"background":"#E6F2FA","text":"#1B1F27"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|20","right":"var:preset|spacing|20"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-text-color has-background" style="color:#1B1F27;background-color:#E6F2FA;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--20)"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"3rem"}}}} -->
+<!-- wp:group {"metadata":{"patternName":"ollie-child/home-hero","name":"Startseite – Hero","categories":["epe"]},"align":"full","style":{"color":{"background":"#E6F2FA","text":"#1B1F27"},"spacing":{"padding":{"top":"clamp(2.5rem, 6vw, 5rem)","bottom":"clamp(2.5rem, 6vw, 5rem)"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-text-color has-background" style="color:#1B1F27;background-color:#E6F2FA;padding-top:clamp(2.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 6vw, 5rem)"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"3rem"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"55%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%"><!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"clamp(2rem, 4.5vw, 3.4rem)","lineHeight":"1.1"},"color":{"text":"#00497F"}}} -->
 <h1 class="wp-block-heading has-text-color" style="color:#00497F;font-size:clamp(2rem, 4.5vw, 3.4rem);line-height:1.1">Herzlich Willkommen beim Ingenieurbüro EPE</h1>
@@ -45,8 +45,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"patternName":"ollie-child/home-contact-person","name":"Startseite – Ihr Ansprechpartner","categories":["epe"]},"align":"full","style":{"color":{"background":"#FFFFFF","text":"#1B1F27"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|20","right":"var:preset|spacing|20"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-text-color has-background" style="color:#1B1F27;background-color:#FFFFFF;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--20)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"3rem"}}}} -->
+<!-- wp:group {"metadata":{"patternName":"ollie-child/home-contact-person","name":"Startseite – Ihr Ansprechpartner","categories":["epe"]},"align":"full","style":{"color":{"background":"#FFFFFF","text":"#1B1F27"},"spacing":{"padding":{"top":"clamp(2.5rem, 6vw, 5rem)","bottom":"clamp(2.5rem, 6vw, 5rem)"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-text-color has-background" style="color:#1B1F27;background-color:#FFFFFF;padding-top:clamp(2.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 6vw, 5rem)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"3rem"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"33.333%"} -->
 <div class="wp-block-column" style="flex-basis:33.333%"><!-- wp:heading -->
 <h2 class="wp-block-heading"><span>01</span> Ihr Ansprechpartner im Bauwesen</h2>
@@ -69,8 +69,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Startseite mit drei Kacheln","patternName":"core/block/16"},"align":"full","style":{"color":{"background":"#0066b3"},"spacing":{"padding":{"top":"2.25rem","bottom":"2.25rem","left":"var:preset|spacing|10","right":"var:preset|spacing|10"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull has-background" style="background-color:#0066b3;padding-top:2.25rem;padding-right:var(--wp--preset--spacing--10);padding-bottom:2.25rem;padding-left:var(--wp--preset--spacing--10)"><!-- wp:group {"layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":"Drei Kacheln"},"align":"full","style":{"color":{"background":"#0066b3"},"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull has-background" style="background-color:#0066b3;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group"><!-- wp:heading {"textColor":"white"} -->
 <h2 class="wp-block-heading has-white-color has-text-color">Das Ingenieurbüro EPE</h2>
 <!-- /wp:heading -->
@@ -133,8 +133,8 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"patternName":"ollie-child/home-tiles","name":"Startseite – Drei Kacheln","categories":["epe"]},"align":"full","style":{"color":{"background":"#0066B1","text":"#FFFFFF"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|20","right":"var:preset|spacing|20"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-text-color has-background" style="color:#FFFFFF;background-color:#0066B1;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--20)"><!-- wp:heading {"style":{"typography":{"textAlign":"left"},"elements":{"link":{"color":{"text":"var:preset|color|white"}}}},"textColor":"white"} -->
+<!-- wp:group {"metadata":{"patternName":"ollie-child/home-tiles","name":"Startseite – Drei Kacheln","categories":["epe"]},"align":"full","style":{"color":{"background":"#0066B1","text":"#FFFFFF"},"spacing":{"padding":{"top":"clamp(2.5rem, 6vw, 5rem)","bottom":"clamp(2.5rem, 6vw, 5rem)"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-text-color has-background" style="color:#FFFFFF;background-color:#0066B1;padding-top:clamp(2.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 6vw, 5rem)"><!-- wp:heading {"style":{"typography":{"textAlign":"left"},"elements":{"link":{"color":{"text":"var:preset|color|white"}}}},"textColor":"white"} -->
 <h2 class="wp-block-heading has-text-align-left has-white-color has-text-color has-link-color">Das Ingenieurbüro EPE</h2>
 <!-- /wp:heading -->
 
@@ -189,16 +189,16 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"patternName":"ollie-child/home-qualifications","name":"Startseite – Qualifikationen","categories":["epe"]},"align":"full","style":{"color":{"background":"#E6F2FA","text":"#1B1F27"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|20","right":"var:preset|spacing|20"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-text-color has-background" style="color:#1B1F27;background-color:#E6F2FA;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--20)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"3rem"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"33.333%","style":{"spacing":{"padding":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}}}} -->
-<div class="wp-block-column" style="padding-right:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--20);flex-basis:33.333%"><!-- wp:heading -->
+<!-- wp:group {"metadata":{"patternName":"ollie-child/home-qualifications","name":"Startseite – Qualifikationen","categories":["epe"]},"align":"full","style":{"color":{"background":"#E6F2FA","text":"#1B1F27"},"spacing":{"padding":{"top":"clamp(2.5rem, 6vw, 5rem)","bottom":"clamp(2.5rem, 6vw, 5rem)"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-text-color has-background" style="color:#1B1F27;background-color:#E6F2FA;padding-top:clamp(2.5rem, 6vw, 5rem);padding-bottom:clamp(2.5rem, 6vw, 5rem)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"3rem"}}}} -->
+<div class="wp-block-columns"><!-- wp:column {"width":"33.333%"} -->
+<div class="wp-block-column" style="flex-basis:33.333%"><!-- wp:heading -->
 <h2 class="wp-block-heading"><span>02</span> Qualifikationen</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"66.667%","style":{"spacing":{"padding":{"right":"var:preset|spacing|20","left":"var:preset|spacing|20"}}}} -->
-<div class="wp-block-column" style="padding-right:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--20);flex-basis:66.667%"><!-- wp:list -->
+<!-- wp:column {"width":"66.667%"} -->
+<div class="wp-block-column" style="flex-basis:66.667%"><!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item {"className":"wp-block-list-item"} -->
 <li class="wp-block-list-item">Mitglied der Ingenieurkammer Bau NRW</li>
 <!-- /wp:list-item -->
