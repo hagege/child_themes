@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Add footer with infos
  * Description: Adds configurable footer links and photo credits to posts and supported event content.
- * Version: 0.6
+ * Version: 0.6.2
  * Author: Hans-Gerd Gerhards
  * Requires at least: 7.0
  * Requires PHP: 7.4
@@ -340,7 +340,7 @@ function afwi_shortcode_handler( $atts ) {
 	if ( $thumbnail_id || $show_default_credit ) {
 		if ( '' === $alt_text ) {
 			$alt_text = __( 'Photo: event organizer', 'add-footer-with-infos' );
-		} elseif ( ! preg_match( '/(photo|foto|copyright|©|image|bild|credit)\s*:/iu', $alt_text ) ) {
+		} elseif ( ! preg_match( '/(photo|foto|grafik|graphics|copyright|©|image|bild|credit)\s*:/iu', $alt_text ) ) {
 			$alt_text .= ' | ' . __( 'Photo: event organizer', 'add-footer-with-infos' );
 		}
 		$output .= '<p class="afwi-photo-info"><span class="afwi-notice">' . esc_html__( 'More information about the photo:', 'add-footer-with-infos' ) . '</span><br>' . esc_html( $alt_text ) . '</p>';

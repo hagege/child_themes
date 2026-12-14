@@ -4,7 +4,7 @@ Tags: shortcode, footer, events, links, photo-credit
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6
+Stable tag: 0.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -82,6 +82,9 @@ Use the switch at the top of the metabox or choose a location in your user profi
 Frontend wrapper: `afwi-footer` (also includes legacy `fuss-bereich`). Inner classes: `afwi-photo-info`, `afwi-notice`, `afwi-link`, `afwi-internal-link`, and `afwi-event-link`. The metabox adds `afwi-switch`, `afwi-reload-note`, `afwi-field-description`, and `afwi-taxonomy-warning` to relevant admin elements. These class names can be targeted by theme/plugin CSS; markup may evolve between releases.
 
 == Upgrade Notice ==
+
+= 0.6.1 =
+* Added the terms 'graphics' and 'grafik' to the list
 
 = 0.6 =
 
