@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Seitenschutz mit Abmelden
  * Description: Passwortschutz pro Seite (eigenes Passwort in der Editor-Seitenleiste) und Shortcode [seiten_abmelden].
- * Version:     1.0.0
+ * Version:     1.2.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License:     GPL-2.0-or-later
@@ -11,8 +11,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const SSZ_META_HASH = '_ssz_password_hash';
-const SSZ_COOKIE    = 'ssz_access_';
+const SSZ_META_HASH  = '_ssz_password_hash';
+const SSZ_COOKIE     = 'ssz_access_';
+const SSZ_MIN_LENGTH = 10;
+const SSZ_MAX_FAILS  = 5;
+const SSZ_LOCK_SECS  = 600;
 
 /* ---------- Meta-Feld (Editor-Seitenleiste) ---------- */
 
@@ -35,11 +38,14 @@ add_action( 'add_meta_boxes', 'ssz_add_metabox' );
 
 function ssz_render_metabox( $post ) {
     wp_nonce_field( 'ssz_save_' . $post->ID, 'ssz_box_nonce' );
-    $active = '' !== (string) get_post_meta( $post->ID, SSZ_META_HASH, true );
+    $active = ssz_is_protected( $post->ID );
     ?>
     <p><?php echo $active ? esc_html__( 'Status: geschützt', 'seitenschutz' ) : esc_html__( 'Status: nicht geschützt', 'seitenschutz' ); ?></p>
     <p>
-        <label for="ssz_password"><?php esc_html_e( 'Neues Passwort setzen', 'seitenschutz' ); ?></label>
+        <label for="ssz_password"><?php
+            /* translators: %d: minimum length */
+            echo esc_html( sprintf( __( 'Neues Passwort setzen (mindestens %d Zeichen)', 'seitenschutz' ), SSZ_MIN_LENGTH ) );
+        ?></label>
         <input type="password" id="ssz_password" name="ssz_password" class="widefat" autocomplete="new-password">
     </p>
     <?php if ( $active ) : ?>
@@ -47,6 +53,11 @@ function ssz_render_metabox( $post ) {
     <?php endif; ?>
     <p class="description"><?php esc_html_e( 'Leer lassen, um das bestehende Passwort zu behalten.', 'seitenschutz' ); ?></p>
     <?php
+    $notice = get_transient( 'ssz_notice_' . $post->ID );
+    if ( $notice ) {
+        delete_transient( 'ssz_notice_' . $post->ID );
+        echo '<p style="color:#b32d2e"><strong>' . esc_html( $notice ) . '</strong></p>';
+    }
 }
 
 function ssz_save_metabox( $post_id ) {
@@ -65,9 +76,19 @@ function ssz_save_metabox( $post_id ) {
         return;
     }
     $pw = isset( $_POST['ssz_password'] ) ? wp_unslash( $_POST['ssz_password'] ) : '';
-    if ( '' !== $pw ) {
-        update_post_meta( $post_id, SSZ_META_HASH, wp_hash_password( $pw ) );
+    if ( '' === $pw ) {
+        return;
     }
+    if ( mb_strlen( $pw ) < SSZ_MIN_LENGTH ) {
+        set_transient(
+            'ssz_notice_' . $post_id,
+            /* translators: %d: minimum length */
+            sprintf( __( 'Passwort nicht gespeichert: mindestens %d Zeichen erforderlich.', 'seitenschutz' ), SSZ_MIN_LENGTH ),
+            120
+        );
+        return;
+    }
+    update_post_meta( $post_id, SSZ_META_HASH, wp_hash_password( $pw ) );
 }
 add_action( 'save_post_page', 'ssz_save_metabox' );
 
@@ -106,6 +127,22 @@ function ssz_set_cookie( $post_id, $value, $expires ) {
     ) );
 }
 
+/* ---------- Begrenzung der Fehlversuche ---------- */
+
+function ssz_fail_key( $post_id ) {
+    $ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+    return 'ssz_f_' . md5( $post_id . '|' . $ip );
+}
+
+function ssz_is_locked( $post_id ) {
+    return (int) get_transient( ssz_fail_key( $post_id ) ) >= SSZ_MAX_FAILS;
+}
+
+function ssz_register_fail( $post_id ) {
+    $key = ssz_fail_key( $post_id );
+    set_transient( $key, (int) get_transient( $key ) + 1, SSZ_LOCK_SECS );
+}
+
 /* ---------- Anmelden / Abmelden (POST) ---------- */
 
 function ssz_handle_post() {
@@ -119,15 +156,21 @@ function ssz_handle_post() {
 
     // Anmelden
     if ( isset( $_POST['ssz_login_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ssz_login_nonce'] ) ), 'ssz_login_' . $post_id ) ) {
+        if ( ssz_is_locked( $post_id ) ) {
+            $GLOBALS['ssz_state'] = 'locked';
+            return;
+        }
         $pw   = isset( $_POST['ssz_pw'] ) ? wp_unslash( $_POST['ssz_pw'] ) : '';
         $hash = (string) get_post_meta( $post_id, SSZ_META_HASH, true );
         if ( wp_check_password( $pw, $hash ) ) {
+            delete_transient( ssz_fail_key( $post_id ) );
             ssz_set_cookie( $post_id, ssz_token( $post_id ), 0 ); // Session-Cookie
             nocache_headers();
             wp_safe_redirect( get_permalink( $post_id ) );
             exit;
         }
-        $GLOBALS['ssz_error'] = true;
+        ssz_register_fail( $post_id );
+        $GLOBALS['ssz_state'] = ssz_is_locked( $post_id ) ? 'locked' : 'wrong';
         return;
     }
 
@@ -149,42 +192,64 @@ function ssz_nocache() {
 }
 add_action( 'template_redirect', 'ssz_nocache', 1 );
 
-/* ---------- Inhalt ersetzen ---------- */
+/* ---------- Anmeldeblock (fester Block anstelle des Inhalts) ---------- */
 
+function ssz_login_form_html( $post_id ) {
+    $state = $GLOBALS['ssz_state'] ?? '';
+    ob_start();
+    ?>
+    <div class="ssz-login-wrap">
+        <form class="ssz-login" method="post" action="<?php echo esc_url( get_permalink( $post_id ) ); ?>">
+            <p><?php esc_html_e( 'Diese Seite ist passwortgeschützt. Bitte Passwort eingeben.', 'seitenschutz' ); ?></p>
+            <?php if ( 'wrong' === $state ) : ?>
+                <p role="alert"><strong><?php esc_html_e( 'Das Passwort ist nicht korrekt.', 'seitenschutz' ); ?></strong></p>
+            <?php elseif ( 'locked' === $state || ssz_is_locked( $post_id ) ) : ?>
+                <p role="alert"><strong><?php esc_html_e( 'Zu viele Fehlversuche. Bitte in einigen Minuten erneut versuchen.', 'seitenschutz' ); ?></strong></p>
+            <?php endif; ?>
+            <p>
+                <label for="ssz_pw_<?php echo esc_attr( $post_id ); ?>"><?php esc_html_e( 'Passwort', 'seitenschutz' ); ?></label><br>
+                <input type="password" id="ssz_pw_<?php echo esc_attr( $post_id ); ?>" name="ssz_pw" required autocomplete="current-password">
+            </p>
+            <input type="hidden" name="ssz_login_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ssz_login_' . $post_id ) ); ?>">
+            <button type="submit" class="wp-element-button"><?php esc_html_e( 'Anmelden', 'seitenschutz' ); ?></button>
+        </form>
+        <p><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Zur Startseite', 'seitenschutz' ); ?></a></p>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
+/* Klassischer Weg: the_content */
 function ssz_filter_content( $content ) {
     if ( ! is_page() || ! in_the_loop() || ! is_main_query() ) {
         return $content;
     }
     $post_id = get_the_ID();
-    if ( ssz_has_access( $post_id ) ) {
-        return $content;
-    }
-    ob_start();
-    ?>
-    <form class="ssz-login" method="post" action="<?php echo esc_url( get_permalink( $post_id ) ); ?>">
-        <p><?php esc_html_e( 'Diese Seite ist passwortgeschützt. Bitte Passwort eingeben.', 'seitenschutz' ); ?></p>
-        <?php if ( ! empty( $GLOBALS['ssz_error'] ) ) : ?>
-            <p role="alert"><strong><?php esc_html_e( 'Das Passwort ist nicht korrekt.', 'seitenschutz' ); ?></strong></p>
-        <?php endif; ?>
-        <p>
-            <label for="ssz_pw_<?php echo esc_attr( $post_id ); ?>"><?php esc_html_e( 'Passwort', 'seitenschutz' ); ?></label><br>
-            <input type="password" id="ssz_pw_<?php echo esc_attr( $post_id ); ?>" name="ssz_pw" required autocomplete="current-password">
-        </p>
-        <input type="hidden" name="ssz_login_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ssz_login_' . $post_id ) ); ?>">
-        <button type="submit" class="wp-element-button"><?php esc_html_e( 'Anmelden', 'seitenschutz' ); ?></button>
-    </form>
-    <?php
-    return ob_get_clean();
+    return ssz_has_access( $post_id ) ? $content : ssz_login_form_html( $post_id );
 }
 add_filter( 'the_content', 'ssz_filter_content', 1 );
 
-/* Auszüge, Suche, Feeds, REST: Inhalt nicht preisgeben */
+/* Block-Theme-Weg: Ausgabe des Blocks core/post-content ersetzen */
+function ssz_filter_post_content_block( $block_content, $block ) {
+    if ( empty( $block['blockName'] ) || 'core/post-content' !== $block['blockName'] ) {
+        return $block_content;
+    }
+    $post_id = get_the_ID();
+    if ( ! $post_id || 'page' !== get_post_type( $post_id ) || ssz_has_access( $post_id ) ) {
+        return $block_content;
+    }
+    return ssz_login_form_html( $post_id );
+}
+add_filter( 'render_block', 'ssz_filter_post_content_block', 10, 2 );
+
+/* Auszüge nicht preisgeben */
 function ssz_filter_excerpt( $excerpt, $post = null ) {
     $post = get_post( $post );
     return ( $post && 'page' === $post->post_type && ! ssz_has_access( $post->ID ) ) ? '' : $excerpt;
 }
 add_filter( 'get_the_excerpt', 'ssz_filter_excerpt', 10, 2 );
 
+/* REST-API: Inhalt nicht ausliefern */
 function ssz_filter_rest( $response, $post ) {
     if ( 'page' === $post->post_type && ssz_is_protected( $post->ID ) && ! current_user_can( 'edit_page', $post->ID ) ) {
         $data = $response->get_data();
