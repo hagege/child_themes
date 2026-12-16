@@ -196,29 +196,45 @@ add_action( 'template_redirect', 'ssz_nocache', 1 );
 
 function ssz_login_form_html( $post_id ) {
     $state = $GLOBALS['ssz_state'] ?? '';
+    $id    = 'ssz_pw_' . (int) $post_id;
     ob_start();
     ?>
+    <style>
+        .ssz-login-wrap{background:#FDEAEA;border-radius:48px;padding:28px 20px;max-width:760px;margin:2rem auto;color:#A62E30}
+        .ssz-login-wrap h2{color:#A62E30;margin:0 0 .6rem;font-size:1.5rem}
+        .ssz-login-wrap p{margin:0 0 .8rem}
+        .ssz-login-wrap input[type=password],.ssz-login-wrap input[type=text]{width:100%;box-sizing:border-box;padding:.7rem .8rem;border:1px solid #c9c9c9;border-radius:6px;font-size:1rem;background:#fff;color:#222}
+        .ssz-login-wrap input:focus-visible,.ssz-login-wrap button:focus-visible{outline:3px solid #A62E30;outline-offset:2px}
+        .ssz-login-wrap .ssz-show{display:flex;align-items:center;gap:.5rem;margin:.8rem 0;font-size:1.1rem}
+        .ssz-login-wrap .ssz-btn{width:100%;padding:.8rem 1rem;border:0;border-radius:999px;background:#A62E30;color:#fff;font-size:.95rem;cursor:pointer}
+        .ssz-login-wrap .ssz-btn:hover{background:#862526}
+        .ssz-login-wrap .ssz-error{font-weight:600}
+        .ssz-login-wrap .ssz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+        .ssz-login-wrap a{color:#A62E30}
+    </style>
     <div class="ssz-login-wrap">
         <form class="ssz-login" method="post" action="<?php echo esc_url( get_permalink( $post_id ) ); ?>">
-            <p><?php esc_html_e( 'Diese Seite ist passwortgeschützt. Bitte Passwort eingeben.', 'seitenschutz' ); ?></p>
+            <h2><?php esc_html_e( 'Login Bereich', 'seitenschutz' ); ?></h2>
+            <p><?php esc_html_e( 'Dieser Inhalt ist passwortgeschützt. Bitte gib dein Passwort ein, um den Inhalt freizuschalten.', 'seitenschutz' ); ?></p>
             <?php if ( 'wrong' === $state ) : ?>
-                <p role="alert"><strong><?php esc_html_e( 'Das Passwort ist nicht korrekt.', 'seitenschutz' ); ?></strong></p>
+                <p class="ssz-error" role="alert"><?php esc_html_e( 'Das Passwort war leider fehlerhaft', 'seitenschutz' ); ?></p>
             <?php elseif ( 'locked' === $state || ssz_is_locked( $post_id ) ) : ?>
-                <p role="alert"><strong><?php esc_html_e( 'Zu viele Fehlversuche. Bitte in einigen Minuten erneut versuchen.', 'seitenschutz' ); ?></strong></p>
+                <p class="ssz-error" role="alert"><?php esc_html_e( 'Zu viele Fehlversuche. Bitte in einigen Minuten erneut versuchen.', 'seitenschutz' ); ?></p>
             <?php endif; ?>
-            <p>
-                <label for="ssz_pw_<?php echo esc_attr( $post_id ); ?>"><?php esc_html_e( 'Passwort', 'seitenschutz' ); ?></label><br>
-                <input type="password" id="ssz_pw_<?php echo esc_attr( $post_id ); ?>" name="ssz_pw" required autocomplete="current-password">
-            </p>
+            <label class="ssz-sr" for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Passwort', 'seitenschutz' ); ?></label>
+            <input type="password" id="<?php echo esc_attr( $id ); ?>" name="ssz_pw" required autocomplete="current-password" placeholder="<?php esc_attr_e( 'Gib hier dein Passwort ein..', 'seitenschutz' ); ?>">
+            <label class="ssz-show">
+                <input type="checkbox" onclick="document.getElementById('<?php echo esc_js( $id ); ?>').type=this.checked?'text':'password'">
+                <?php esc_html_e( 'Passwort anzeigen', 'seitenschutz' ); ?>
+            </label>
             <input type="hidden" name="ssz_login_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ssz_login_' . $post_id ) ); ?>">
-            <button type="submit" class="wp-element-button"><?php esc_html_e( 'Anmelden', 'seitenschutz' ); ?></button>
+            <button type="submit" class="ssz-btn"><?php esc_html_e( 'Jetzt einloggen', 'seitenschutz' ); ?></button>
         </form>
-        <p><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Zur Startseite', 'seitenschutz' ); ?></a></p>
+        <p style="margin-top:1rem"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Zur Startseite', 'seitenschutz' ); ?></a></p>
     </div>
     <?php
     return ob_get_clean();
 }
-
 /* Klassischer Weg: the_content */
 function ssz_filter_content( $content ) {
     if ( ! is_page() || ! in_the_loop() || ! is_main_query() ) {
