@@ -1,11 +1,15 @@
 === Seitenschutz mit Abmelden ===
-Contributors: deinwpusername
+Author URI: https://haurand.com/
+Plugin URI: https://haurand.com/plugin-shrinking-logo-sticky-header/
+Donate link: 
+Contributors: @hage
 Tags: passwortschutz, seitenschutz, abmelden, login, geschützte seiten
 Requires at least: 6.0
 Requires PHP: 7.4
 Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
 
 Passwortschutz pro Seite mit eigenem Passwort, Anmeldeformular anstelle des Inhalts und Abmelden-Button per Shortcode.
 
