@@ -1,0 +1,31 @@
+/* Checklist lists are intentionally unbulleted; nested lists are explicitly indented below. */
+.wp-block-todo-checklist-checklist {
+	--todo-checklist-gap: 0.65em;
+	list-style: none;
+	margin-block: 1em;
+	margin-inline: 0;
+	padding: 0;
+	padding-inline-start: 0;
+}
+.wp-block-todo-checklist-checklist > li.wp-block-todo-checklist-item,
+.wp-block-todo-checklist-item .wp-block-todo-checklist-checklist > li.wp-block-todo-checklist-item {
+	list-style: none;
+	margin-block: var(--todo-checklist-gap);
+	margin-inline: 0;
+	padding: 0;
+}
+/* Explicit list indentation survives theme list resets and does not depend on flex row sizing. */
+.wp-block-todo-checklist-checklist .wp-block-todo-checklist-item > ul.wp-block-todo-checklist-checklist {
+	box-sizing: border-box;
+	grid-column: 2;
+	list-style: none;
+	margin-block: 0.65em 0;
+	margin-inline-start: 1.25em;
+	max-width: none;
+	padding: 0;
+	padding-inline-start: 0;
+	width: auto;
+}
+.wp-block-todo-checklist-item.is-open > .todo-checklist__text { color: var(--todo-open-color, inherit); }
+.wp-block-todo-checklist-item.is-checked > .todo-checklist__text { color: var(--todo-done-color, inherit); text-decoration: none; }
+.editor-styles-wrapper ul.wp-block-todo-checklist-checklist { list-style: none; margin-inline: 0; padding: 0; padding-inline-start: 0; }

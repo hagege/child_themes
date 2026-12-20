@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Todo Checklist 0.4.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add checklist items…"
+msgstr "Checklist-Elemente hinzufügen…"
+
+msgid "Checklist text colors"
+msgstr "Textfarben der Checkliste"
+
+msgid "Open items"
+msgstr "Offene Elemente"
+
+msgid "Done items"
+msgstr "Erledigte Elemente"
+
+msgid "Item status"
+msgstr "Status des Elements"
+
+msgid "Completed"
+msgstr "Erledigt"
+
+msgid "Done:"
+msgstr "Erledigt:"
+
+msgid "Open:"
+msgstr "Offen:"
+
+msgid "Checklist item…"
+msgstr "Checklistenelement…"
+
+
+msgid "Outdent"
+msgstr "Einzug verringern"
+
+msgid "Indent"
+msgstr "Einzug vergrößern"

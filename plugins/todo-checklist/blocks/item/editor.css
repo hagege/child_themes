@@ -1,0 +1,10 @@
+.editor-styles-wrapper .wp-block-todo-checklist-item { padding: 0; }
+.editor-styles-wrapper .wp-block-todo-checklist-item:focus-within { outline: 2px solid #3858e9; outline-offset: 2px; }
+.editor-styles-wrapper .wp-block-todo-checklist-item > .todo-checklist__text { min-width: 0; }
+.editor-styles-wrapper .wp-block-todo-checklist-item > .block-list-appender { grid-column: 2; }
+.editor-styles-wrapper .wp-block-todo-checklist-item > .wp-block-todo-checklist-checklist { grid-column: 2; width: auto; }
+.editor-styles-wrapper .wp-block-todo-checklist-item > .block-editor-inner-blocks,
+.editor-styles-wrapper .wp-block-todo-checklist-item > .block-list-appender { grid-column: 2; width: 100%; }
+.editor-styles-wrapper .wp-block-todo-checklist-item.is-checked > .todo-checklist__text { text-decoration: none; }
+.editor-styles-wrapper .wp-block-todo-checklist-item.is-open > .todo-checklist__text { color: var(--todo-open-color, inherit); }
+.editor-styles-wrapper .wp-block-todo-checklist-item.is-checked > .todo-checklist__text { color: var(--todo-done-color, inherit); }

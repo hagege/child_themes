@@ -1,0 +1,33 @@
+.wp-block-todo-checklist-item {
+	--todo-checklist-marker-color: #B70000;
+	align-items: center;
+	display: grid;
+	grid-template-columns: 1.25em minmax(0, 1fr);
+	column-gap: 0.65em;
+	list-style: none;
+	min-width: 0;
+	position: relative;
+}
+.wp-block-todo-checklist-item > .todo-checklist__marker {
+	align-items: center;
+	background: transparent;
+	border: 2px solid var(--todo-checklist-marker-color);
+	border-radius: 0.18em;
+	box-sizing: border-box;
+	color: #fff;
+	display: inline-flex;
+	grid-column: 1;
+	font-size: 0.8em;
+	font-weight: 700;
+	height: 1.25em;
+	justify-content: center;
+	line-height: 1;
+	margin-block-start: 0;
+	width: 1.25em;
+}
+.wp-block-todo-checklist-item.is-open > .todo-checklist__marker { background: transparent; border-color: var(--todo-checklist-marker-color); }
+.wp-block-todo-checklist-item.is-checked > .todo-checklist__marker { background: var(--todo-checklist-marker-color); border-color: var(--todo-checklist-marker-color); color: #fff; }
+.wp-block-todo-checklist-item.is-checked > .todo-checklist__marker::after { content: "\2713"; }
+.wp-block-todo-checklist-item > .todo-checklist__text { grid-column: 2; min-width: 0; position: relative; white-space: normal; word-break: normal; }
+.wp-block-todo-checklist-item > .wp-block-todo-checklist-checklist { grid-column: 2; min-width: 0; }
+.todo-checklist__visually-hidden { border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px; }

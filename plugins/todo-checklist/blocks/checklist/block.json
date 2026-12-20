@@ -1,0 +1,46 @@
+{
+  "apiVersion": 3,
+  "name": "todo-checklist/checklist",
+  "version": "0.4.6",
+  "title": "Checklist",
+  "category": "widgets",
+  "icon": "yes-alt",
+  "description": "A display-only checklist containing checklist items.",
+  "textdomain": "todo-checklist",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css",
+  "attributes": {
+    "openColor": {
+      "type": "string",
+      "default": ""
+    },
+    "doneColor": {
+      "type": "string",
+      "default": "#767676"
+    }
+  },
+  "supports": {
+    "color": {
+      "text": false,
+      "background": false,
+      "gradients": false,
+      "link": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "fontFamily": true,
+      "fontWeight": true,
+      "textTransform": true,
+      "textDecoration": true,
+      "letterSpacing": true
+    },
+    "html": false
+  }
+}

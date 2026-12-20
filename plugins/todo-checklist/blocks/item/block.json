@@ -1,0 +1,47 @@
+{
+  "apiVersion": 3,
+  "name": "todo-checklist/item",
+  "version": "0.4.6",
+  "title": "Checklist Item",
+  "category": "widgets",
+  "icon": "yes-alt",
+  "description": "A display-only checklist item with optional nested checklist.",
+  "textdomain": "todo-checklist",
+  "parent": [
+    "todo-checklist/checklist"
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css",
+  "attributes": {
+    "content": {
+      "type": "string"
+    },
+    "checked": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "fontFamily": true,
+      "fontWeight": true,
+      "textTransform": true,
+      "textDecoration": true,
+      "letterSpacing": true
+    },
+    "html": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "translation-revision-date": "2026-12-19 09:00+0000",
+  "generator": "manual gettext catalog",
+  "source": "",
+  "domain": "todo-checklist",
+  "locale_data": {
+    "messages": {
+      "": "Project-Id-Version: Todo Checklist 0.4.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: de_DE\nPlural-Forms: nplurals=2; plural=(n != 1);\n",
+      "Add checklist items…": [
+        "Checklist-Elemente hinzufügen…"
+      ],
+      "Checklist text colors": [
+        "Textfarben der Checkliste"
+      ],
+      "Open items": [
+        "Offene Elemente"
+      ],
+      "Done items": [
+        "Erledigte Elemente"
+      ]
+    }
+  }
+}
