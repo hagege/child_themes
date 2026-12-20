@@ -349,3 +349,21 @@ details[open]>*:not(summary),
 details[close]>*:not(summary) {
   animation: details-show 1000ms ease-in-out;
 }
+
+/* Änderung 20.12.2026 */
+.footer-links {
+  color: var(--orange-color);
+}
+
+.footer-links:hover {
+  color: var(--weiss-color);
+}
+
+ul#menu-footer a:hover,
+ul#menu-footer a:active {
+  color: var(--dunkelblau);
+}
+
+.footer-bar .widget_nav_menu .current-menu-item a {
+  color: var(--dunkelblau);
+}
