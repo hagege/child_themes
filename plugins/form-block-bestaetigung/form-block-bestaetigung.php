@@ -9,8 +9,8 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: form-block-bestaetigung
  * Requires at least: 6.4
- * Requires PHP: 7.4
- * Tested up to: 6.7
+ * Requires PHP: 8.0
+ * Tested up to: 7.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -69,19 +69,17 @@ function fbb_send_confirmation( $form_id, $fields ) {
             continue;
         }
 
-        // Das E-Mail-Feld auslassen – es ist Adressat und bereits im Kopfbereich bekannt.
         if ( 'e-mail-adresse' === $key ) {
-            continue;
+            continue; // Adressat, daher nicht erneut aufführen.
         }
 
-        // Mehrfachwerte (z. B. Checkboxen) zeilenweise ausgeben.
         if ( is_array( $value ) ) {
             $value = implode( ', ', array_map( 'sanitize_text_field', array_map( 'strval', $value ) ) );
         } else {
             $value = sanitize_textarea_field( (string) $value );
         }
 
-        $label = sanitize_text_field( ucfirst( str_replace( array( '-', '_' ), ' ', (string) $key ) ) );
+        $label    = sanitize_text_field( ucfirst( str_replace( array( '-', '_' ), ' ', (string) $key ) ) );
         $angaben .= $label . ': ' . ( '' !== trim( $value ) ? $value : '—' ) . "\n";
     }
 
