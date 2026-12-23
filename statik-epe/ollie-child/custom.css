@@ -1,0 +1,143 @@
+/* .epe-kachel:hover,
+.epe-kachel:focus-within {
+  background-color: #f4f4f4 !important;
+}
+*/
+
+.epe-kachel {
+    transition: transform .25s ease .1s, background-color .25s ease .1s;
+}
+
+.epe-kachel:hover,
+.epe-kachel:focus-within {
+    transform: translateY(-6px);
+    background-color: #F6F6F6 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .epe-kachel {
+        transition: none;
+    }
+
+    .epe-kachel:hover,
+    .epe-kachel:focus-within {
+        transform: none;
+    }
+}
+
+/* Raster in hero and page headings: layered background/repeat is not a native block color setting. */
+.epe-grid,
+.epe-page-head {
+    background-image: linear-gradient(#B8D2E5 1px, transparent 1px), linear-gradient(90deg, #B8D2E5 1px, transparent 1px);
+    background-size: 100% 40px, 40px 100%;
+}
+
+/* Approved card lift: native block settings do not expose this hover transform. */
+.epe-tile {
+    transition: transform 0.3s ease;
+}
+
+.epe-tile:hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .epe-tile {
+        transition: none;
+    }
+}
+
+/* Keep links legible against the deep-blue header and footer. */
+.wp-block-template-part .wp-block-navigation a,
+.wp-block-template-part a {
+    color: #FFFFFF;
+}
+
+/* ---------- */
+/* Navigation */
+/* ---------- */
+
+/* ---------- */
+/* Hauptnavigation: dauerhafter Unterstrich, Hover/Fokus angehoben */
+/* ---------- */
+
+/* Werte zentral anpassen */
+.wp-block-navigation {
+    --nav-underline-height: 2px;
+    /* Ruhezustand (Annahme) */
+    --nav-underline-offset: 0px;
+    /* Abstand zur Unterkante (Annahme) */
+    --nav-underline-height-hover: 3px;
+    /* Ihr Wert */
+    --nav-underline-offset-hover: 3px;
+    /* Ihr Wert */
+}
+
+/* Link als Bezugsrahmen für den Unterstrich */
+.wp-block-navigation .wp-block-navigation-item__content {
+    position: relative;
+    padding-bottom: 0.4em;
+    /* Platz für den Unterstrich (Annahme) */
+    text-decoration: none;
+}
+
+/* Dauerhafter Unterstrich */
+.wp-block-navigation .wp-block-navigation-item__content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--nav-underline-offset);
+    height: var(--nav-underline-height);
+    background-color: currentColor;
+    transition: bottom 0.2s ease, height 0.2s ease;
+}
+
+/* Hover und Tastaturfokus: etwas höher und dicker */
+.wp-block-navigation .wp-block-navigation-item__content:hover::after,
+.wp-block-navigation .wp-block-navigation-item__content:focus-visible::after {
+    height: var(--nav-underline-height-hover);
+    bottom: var(--nav-underline-offset-hover);
+}
+
+/* Bewegung reduzieren, wenn vom System gewünscht */
+@media (prefers-reduced-motion: reduce) {
+    .wp-block-navigation .wp-block-navigation-item__content::after {
+        transition: none;
+    }
+}
+
+
+/* ---------- */
+/* Normale Links in Seiteninhalt und Footer: dauerhafter Unterstrich, bei Hover/Fokus etwas dicker */
+/* ---------- */
+
+/* Ruhezustand */
+.wp-block-post-content a:not(.wp-block-button__link):not(.wp-element-button),
+.entry-content a:not(.wp-block-button__link):not(.wp-element-button),
+footer a:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content) {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+    transition: text-decoration-thickness 0.5s ease;
+}
+
+/* Hover und Tastaturfokus */
+.wp-block-post-content a:not(.wp-block-button__link):not(.wp-element-button):hover,
+.wp-block-post-content a:not(.wp-block-button__link):not(.wp-element-button):focus-visible,
+.entry-content a:not(.wp-block-button__link):not(.wp-element-button):hover,
+.entry-content a:not(.wp-block-button__link):not(.wp-element-button):focus-visible,
+footer a:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content):hover,
+footer a:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content):focus-visible {
+    text-decoration-thickness: 4px;
+}
+
+/* Bewegung reduzieren, wenn vom System gewünscht */
+@media (prefers-reduced-motion: reduce) {
+
+    .wp-block-post-content a,
+    .entry-content a,
+    footer a {
+        transition: none;
+    }
+}
