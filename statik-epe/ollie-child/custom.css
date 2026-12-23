@@ -115,6 +115,7 @@
 /* Ruhezustand */
 .wp-block-post-content a:not(.wp-block-button__link):not(.wp-element-button),
 .entry-content a:not(.wp-block-button__link):not(.wp-element-button),
+.kontakt-zeile a:not(.wp-block-button__link):not(.wp-element-button),
 footer a:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content) {
     text-decoration-line: underline;
     text-decoration-thickness: 2px;
@@ -127,6 +128,8 @@ footer a:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navig
 .wp-block-post-content a:not(.wp-block-button__link):not(.wp-element-button):focus-visible,
 .entry-content a:not(.wp-block-button__link):not(.wp-element-button):hover,
 .entry-content a:not(.wp-block-button__link):not(.wp-element-button):focus-visible,
+.kontakt-zeile a:not(.wp-block-button__link):not(.wp-element-button):hover,
+.kontakt-zeile a:not(.wp-block-button__link):not(.wp-element-button):focus-visible,
 footer a:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content):hover,
 footer a:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content):focus-visible {
     text-decoration-thickness: 4px;
