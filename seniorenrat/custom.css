@@ -1,0 +1,325 @@
+/**
+ * Custom Styling für Block Theme Navigation & Links
+ * Version: 2.1 - Ohne Paragraph Link Styling
+ * 
+ * Features:
+ * - Underline-Style Links nur in Navigation
+ * - Underline-Style Links nur für Buttons
+ * - Paragraph Links: Standard-Styling (keine Custom Regeln)
+ * - Farbvariablen aus theme.json Palette
+ * - Keyboard-Navigation Support (focus-visible)
+ * - Accessibility optimiert
+ */
+
+/* ============================================
+   1. CSS-Variablen aus theme.json
+   ============================================ */
+
+:root {
+  --transition: var(--wp--custom--transition, all 0.4s ease);
+  --text-dark: var(--wp--preset--color--text-dark);
+  --primary-green: var(--wp--preset--color--primary-green);
+  --secondary-orange: var(--wp--preset--color--secondary-orange);
+  --accent-petrol: var(--wp--preset--color--accent-petrol);
+  --background-white: var(--wp--preset--color--background-white);
+  --background-very-light-green: linear-gradient(0deg, rgba(5, 136, 136, 0.07) 52%, rgb(255, 255, 255) 52%);
+  --accordion-duration: var(--wp--custom--accordion--animationDuration, 0.35s);
+  --accordion-easing: var(--wp--custom--accordion--animationEasing, ease-in-out);
+}
+
+/* Verhindert Ausdehnung bei zu breiten Viewports z. B. 4000px */
+.wp-site-blocks {
+	max-width: 1920px;
+	margin-inline: auto;
+}
+
+/* ============================================
+   2. Basis-Styling für Navigation Links
+   ============================================ */
+
+.wp-block-navigation a,
+footer a {
+  position: relative;
+  text-decoration: none !important;
+  padding: 8px 10px 8px 10px;
+  transition: var(--transition);
+}
+
+/* ============================================
+   3. Unterstrich-Pseudo-Element (::after)
+   
+   NUR für Navigation und Footer Links
+   NICHT für Links in Absätzen!
+   ============================================ */
+
+.wp-block-navigation a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 100%;
+  height: 4px;
+  background-color: var(--background-white);
+  opacity: 0.8;
+  transition: var(--transition);
+  will-change: opacity, transform;
+}
+
+footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 100%;
+  height: 4px;
+  background-color: var(--background-white);
+  opacity: 0.8;
+  transition: var(--transition);
+  will-change: opacity, transform;
+}
+
+/* ============================================
+   3a. AUSNAHMEN: Keine Underlines für:
+   - Bilder in Links
+   - Buttons (wp-block-button__link)
+   ============================================ */
+
+/* BUTTONS - Bekommen KEINEN Underline */
+.wp-block-button__link::after {
+  display: none !important;
+}
+
+/* Links die nur ein Bild enthalten */
+.wp-block-navigation a:has(> img:only-child)::after,
+footer a:has(> img:only-child)::after {
+  display: none;
+}
+
+/* Links die ein Bild enthalten (auch mit Text) */
+.wp-block-navigation a:has(img)::after,
+footer a:has(img)::after {
+  display: none;
+}
+
+/* Fallback für ältere Browser ohne :has() Support */
+a img {
+  display: block;
+}
+
+a:has(img) {
+  position: static;
+}
+
+/* ============================================
+   4. Hover & Focus States für Navigation Links
+   
+   Struktur:
+   - .menu-green / .menu-orange / .menu-petrol / .menu-grey
+   - Alle nutzen CSS-Variablen aus theme.json
+   ============================================ */
+
+/* Grün */
+.menu-green a:hover::after,
+.menu-green a:focus::after,
+.menu-green a:focus-visible::after {
+  background-color: var(--primary-green);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Orange */
+.menu-orange a:hover::after,
+.menu-orange a:focus::after,
+.menu-orange a:focus-visible::after {
+  background-color: var(--secondary-orange);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Petrol */
+.menu-petrol a:hover::after,
+.menu-petrol a:focus::after,
+.menu-petrol a:focus-visible::after {
+  background-color: var(--accent-petrol);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Grau (Footer/Default) */
+.menu-grey a:hover::after,
+.menu-grey a:focus::after,
+.menu-grey a:focus-visible::after {
+  background-color: var(--text-dark);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   5. Accessibility: Focus-Visible (WCAG 2.4.7)
+   
+   Best Practice: Nur bei Keyboard-Navigation
+   Verhindert Focus-Ring bei Mausklick
+   ============================================ */
+
+a:focus-visible,
+button:focus-visible,
+.wp-block-button__link:focus-visible,
+.wp-block-navigation a:focus-visible {
+  outline: 2px solid var(--text-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   6. Fallback für Browser ohne focus-visible
+   ============================================ */
+
+a:focus,
+button:focus,
+.wp-block-button__link:focus,
+.wp-block-navigation a:focus {
+  outline: 2px solid var(--text-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   7. Verhindert Focus-Ring bei Mausklick
+   (Nur :focus-visible zeigt Ring)
+   ============================================ */
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================
+   8. Button-Styling
+   ============================================ */
+
+.wp-block-button__link {
+  transition: var(--transition);
+  border-radius: 4px;
+}
+
+/* Button Hover */
+/* Button Focus */
+.wp-block-button__link:focus,
+.wp-block-button__link:focus-visible,
+.wp-block-button__link:hover {
+  background-color: var(--accent-petrol);
+  color: var(--background-white);
+  outline: 2px solid var(--text-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   9. Spezielle Elemente
+   ============================================ */
+
+/* Separator/Linie über Überschrift */
+hr.wp-block-separator.has-accent-petrol-background-color.strich_ueberschrift {
+  border-bottom: 3px solid var(--accent-petrol);
+  height: 3px;
+}
+
+/* ============================================
+   10. Accessibility: Prefers-Reduced-Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wp-block-navigation a::after,
+  footer a::after {
+    transition: none;
+  }
+
+  .menu-green a:hover::after,
+  .menu-green a:focus::after,
+  .menu-orange a:hover::after,
+  .menu-orange a:focus::after,
+  .menu-petrol a:hover::after,
+  .menu-petrol a:focus::after,
+  .menu-grey a:hover::after,
+  .menu-grey a:focus::after {
+    transform: none;
+  }
+}
+
+/* ============================================
+   11. Accessibility: High Contrast Mode
+   ============================================ */
+
+@media (prefers-contrast: more) {
+
+  .wp-block-navigation a::after,
+  footer a::after {
+    opacity: 0.6;
+    height: 6px;
+  }
+
+  .menu-green a:hover::after,
+  .menu-green a:focus::after,
+  .menu-orange a:hover::after,
+  .menu-orange a:focus::after,
+  .menu-petrol a:hover::after,
+  .menu-petrol a:focus::after {
+    opacity: 1;
+    height: 6px;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--text-dark);
+  }
+}
+
+/* ============================================
+   12. Browser Compatibility
+   ============================================ */
+
+/* Verhindert blauen Fokus-Ring in Chrome auf Button */
+.wp-block-button__link:focus {
+  -webkit-appearance: none;
+}
+
+/* Verhindert Safari-Highlight */
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================
+   13. Akkordeon
+   ============================================ */
+/* Mit Parent-Selektor = Höhere Specificity */
+.wp-block-accordion-item .wp-block-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--accordion-duration) var(--accordion-easing);
+  visibility: visible;
+  overflow: hidden;
+}
+
+.wp-block-accordion-item.is-open>.wp-block-accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.wp-block-accordion-panel>* {
+  min-height: 0;
+}
+
+/* ============================================
+   14. Links bei Hover ohne Unterstrich
+   ============================================ */
+a:where(:not(.wp-element-button)):hover {
+    text-decoration: none;
+}
+
+/* Copyright im Footer */
+.footer-copyright p {
+    font-size: var(--wp--preset--font-size--small);
+}
+
+/* Download nicht zeigen */
+.wp-block-file.nicht_zeigen a {
+    display: none;
+}
