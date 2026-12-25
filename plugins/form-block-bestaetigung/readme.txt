@@ -1,10 +1,10 @@
 === Form Block Bestätigungs-Mail ===
 Contributors: hage
 Tags: contact form, form, email, confirmation
-Requires at least: 6.4
+Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,8 @@ Sendet nach dem Absenden eines Form-Block-Formulars eine Bestätigungs-Mail an d
 
 Das Plugin sendet nach erfolgreich validiertem Absenden eines Form-Block-Formulars eine Bestätigungs-Mail an den Absender. Die Mail führt die übermittelten Formularangaben auf. Die reguläre Admin-Benachrichtigung des Formulars bleibt unverändert.
 
-Die Bestätigungs-Mail lässt sich unter „Einstellungen > Allgemein“ ein- oder ausschalten. Sie ist standardmäßig eingeschaltet. Der Schalter gilt für alle Formulare.
+Die Bestätigungs-Mail lässt sich unter „Einstellungen > Allgemein“ ein- oder ausschalten. Sie ist standardmäßig eingeschaltet. 
+Zusätzlich hat jedes Formular im Block-Editor den Schalter „Bestätigungs-Mail senden“. Die Mail wird nur versendet, wenn beide Schalter eingeschaltet sind.
 
 Schutzmaßnahmen:
 
@@ -55,6 +56,11 @@ Ja, über die Konstanten `FBB_LIMIT_RECIPIENT` und `FBB_LIMIT_TOTAL` in form-blo
 Prüfen Sie zuerst, ob die Option eingeschaltet ist und ob ein Versandlimit erreicht wurde. Schauen Sie außerdem in den Spamordner. Versendet der Server Mails nicht zuverlässig, richten Sie gegebenenfalls ein SMTP-Plugin ein.
 
 == Changelog ==
+
+= 1.3.0 =
+
+* Neu: Schalter je Formular im Block-Editor.
+* Geändert: Benötigt Form Block und mindestens WordPress 6.7.
 
 = 1.2.0 =
 
