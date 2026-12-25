@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Form Block Bestätigungs-Mail
- * Description: Sendet nach dem Absenden eines Form-Block-Formulars eine Bestätigungs-Mail an die im Formular angegebene E-Mail-Adresse. Die Admin-Mail bleibt unverändert.
- * Version: 1.3.0
+ * Description: Sendet dem Absender eines Form-Block-Formulars auf Wunsch eine Kopie seiner Angaben per E-Mail. Die Admin-Mail bleibt unverändert.
+ * Version: 1.4.0
  * Author: @hage
  * Author URI: https://profiles.wordpress.org/hage/
  * License: GPL-2.0-or-later
@@ -18,8 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-const FBB_VERSION         = '1.3.0';
 const FBB_OPTION          = 'fbb_enabled';
+const FBB_EMAIL_FIELD     = 'e-mail-adresse';
+const FBB_COPY_FIELD      = 'kopie-anfordern'; // Checkbox mit der Beschriftung "Kopie anfordern".
 const FBB_LIMIT_RECIPIENT = 3;  // Mails je Empfänger und Stunde.
 const FBB_LIMIT_TOTAL     = 50; // Mails insgesamt je Stunde.
 
@@ -57,7 +58,7 @@ function fbb_sanitize_enabled( $value ) {
 }
 
 /**
- * Gibt die Checkbox aus.
+ * Gibt die Checkbox der Einstellung aus.
  */
 function fbb_render_field() {
     ?>
@@ -65,7 +66,7 @@ function fbb_render_field() {
         <input type="checkbox" id="<?php echo esc_attr( FBB_OPTION ); ?>"
             name="<?php echo esc_attr( FBB_OPTION ); ?>" value="1"
             <?php checked( get_option( FBB_OPTION, '1' ), '1' ); ?> />
-        <?php esc_html_e( 'Absendern eine Kopie ihrer Formularangaben per E-Mail senden', 'form-block-bestaetigung' ); ?>
+        <?php esc_html_e( 'Absendern auf Wunsch eine Kopie ihrer Formularangaben per E-Mail senden', 'form-block-bestaetigung' ); ?>
     </label>
     <?php
 }
@@ -90,59 +91,6 @@ function fbb_action_links( $links ) {
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'fbb_action_links' );
 
 /**
- * Lädt den Schalter je Formular in den Block-Editor.
- */
-function fbb_enqueue_editor_assets() {
-    wp_enqueue_script(
-        'fbb-editor',
-        plugins_url( 'editor.js', __FILE__ ),
-        array( 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-element', 'wp-hooks', 'wp-i18n' ),
-        FBB_VERSION,
-        true
-    );
-
-    wp_add_inline_script(
-        'fbb-editor',
-        'window.fbbEditor = ' . wp_json_encode( array( 'globalEnabled' => '1' === get_option( FBB_OPTION, '1' ) ) ) . ';',
-        'before'
-    );
-}
-add_action( 'enqueue_block_editor_assets', 'fbb_enqueue_editor_assets' );
-
-/**
- * Übernimmt die Block-Einstellung in die von Form Block gespeicherten Formulardaten.
- *
- * @param array $form_data Formulardaten.
- * @param array $block     Geparster Formular-Block.
- * @return array
- */
-function fbb_store_form_setting( $form_data, $block ) {
-    $value = $block['attrs']['fbbSendConfirmation'] ?? true;
-
-    $form_data['fbb_send_confirmation'] = false !== $value;
-
-    return $form_data;
-}
-add_filter( 'form_block_data_form', 'fbb_store_form_setting', 10, 2 );
-
-/**
- * Prüft, ob die Bestätigungs-Mail für ein Formular eingeschaltet ist.
- *
- * @param string $form_id ID des Formulars.
- * @return bool
- */
-function fbb_is_enabled_for_form( $form_id ) {
-    if ( '1' !== get_option( FBB_OPTION, '1' ) ) {
-        return false;
-    }
-
-    $form_data = get_option( 'form_block_data_' . $form_id, array() );
-
-    // Ohne gespeicherte Einstellung gilt "ein".
-    return ! is_array( $form_data ) || false !== ( $form_data['fbb_send_confirmation'] ?? true );
-}
-
-/**
  * Prüft, ob ein Feld nicht in die Bestätigungs-Mail gehört.
  *
  * @param string $key Feldname.
@@ -159,8 +107,8 @@ function fbb_is_excluded_field( $key ) {
         return true;
     }
 
-    $technical = array( 'token', 'honeypot', 'screen', 'form_id', 'post_id' );
-    return in_array( $key, $technical, true );
+    $excluded = array( FBB_EMAIL_FIELD, FBB_COPY_FIELD, 'token', 'honeypot', 'screen', 'form_id', 'post_id' );
+    return in_array( $key, $excluded, true );
 }
 
 /**
@@ -216,21 +164,26 @@ function fbb_is_rate_limited( $email ) {
 }
 
 /**
- * Sendet die Bestätigungs-Mail an den Absender.
+ * Sendet die Bestätigungs-Mail, wenn der Absender eine Kopie angefordert hat.
  *
  * @param string $form_id ID des Formulars.
  * @param array  $fields  Geprüfte Formularfelder (Feldname => Wert).
  */
 function fbb_send_confirmation( $form_id, $fields ) {
-    if ( ! fbb_is_enabled_for_form( $form_id ) ) {
+    if ( '1' !== get_option( FBB_OPTION, '1' ) ) {
         return;
     }
 
-    if ( ! is_array( $fields ) || empty( $fields['e-mail-adresse'] ) || ! is_string( $fields['e-mail-adresse'] ) ) {
+    // Eine nicht angehakte Checkbox wird nicht oder leer übermittelt.
+    if ( ! is_array( $fields ) || empty( $fields[ FBB_COPY_FIELD ] ) ) {
         return;
     }
 
-    $email = sanitize_email( $fields['e-mail-adresse'] );
+    if ( empty( $fields[ FBB_EMAIL_FIELD ] ) || ! is_string( $fields[ FBB_EMAIL_FIELD ] ) ) {
+        return;
+    }
+
+    $email = sanitize_email( $fields[ FBB_EMAIL_FIELD ] );
 
     if ( ! is_email( $email ) || fbb_is_rate_limited( $email ) ) {
         return;
@@ -254,7 +207,7 @@ function fbb_send_confirmation( $form_id, $fields ) {
     foreach ( $fields as $key => $value ) {
         $key = (string) $key;
 
-        if ( 'e-mail-adresse' === $key || fbb_is_excluded_field( $key ) ) {
+        if ( fbb_is_excluded_field( $key ) ) {
             continue;
         }
 
