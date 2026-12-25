@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Form Block Bestätigungs-Mail
  * Description: Sendet dem Absender eines Form-Block-Formulars auf Wunsch eine Kopie seiner Angaben per E-Mail. Die Admin-Mail bleibt unverändert.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: @hage
  * Author URI: https://profiles.wordpress.org/hage/
  * License: GPL-2.0-or-later
@@ -18,77 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-const FBB_OPTION          = 'fbb_enabled';
 const FBB_EMAIL_FIELD     = 'e-mail-adresse';
 const FBB_COPY_FIELD      = 'kopie-anfordern'; // Checkbox mit der Beschriftung "Kopie anfordern".
 const FBB_LIMIT_RECIPIENT = 3;  // Mails je Empfänger und Stunde.
 const FBB_LIMIT_TOTAL     = 50; // Mails insgesamt je Stunde.
-
-/**
- * Registriert die Einstellung und das Feld unter Einstellungen → Allgemein.
- */
-function fbb_register_settings() {
-    register_setting(
-        'general',
-        FBB_OPTION,
-        array(
-            'type'              => 'string',
-            'default'           => '1',
-            'sanitize_callback' => 'fbb_sanitize_enabled',
-        )
-    );
-
-    add_settings_field(
-        FBB_OPTION,
-        esc_html__( 'Bestätigungs-Mail', 'form-block-bestaetigung' ),
-        'fbb_render_field',
-        'general'
-    );
-}
-add_action( 'admin_init', 'fbb_register_settings' );
-
-/**
- * Bereinigt den Wert des Schalters.
- *
- * @param mixed $value Eingabewert, null bei nicht angehakter Checkbox.
- * @return string '1' oder '0'.
- */
-function fbb_sanitize_enabled( $value ) {
-    return '1' === $value ? '1' : '0';
-}
-
-/**
- * Gibt die Checkbox der Einstellung aus.
- */
-function fbb_render_field() {
-    ?>
-    <label for="<?php echo esc_attr( FBB_OPTION ); ?>">
-        <input type="checkbox" id="<?php echo esc_attr( FBB_OPTION ); ?>"
-            name="<?php echo esc_attr( FBB_OPTION ); ?>" value="1"
-            <?php checked( get_option( FBB_OPTION, '1' ), '1' ); ?> />
-        <?php esc_html_e( 'Absendern auf Wunsch eine Kopie ihrer Formularangaben per E-Mail senden', 'form-block-bestaetigung' ); ?>
-    </label>
-    <?php
-}
-
-/**
- * Ergänzt in der Plugin-Liste einen Link zur Einstellung.
- *
- * @param array $links Vorhandene Links.
- * @return array
- */
-function fbb_action_links( $links ) {
-    if ( current_user_can( 'manage_options' ) ) {
-        $links[] = sprintf(
-            '<a href="%s">%s</a>',
-            esc_url( admin_url( 'options-general.php#' . FBB_OPTION ) ),
-            esc_html__( 'Einstellungen', 'form-block-bestaetigung' )
-        );
-    }
-
-    return $links;
-}
-add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'fbb_action_links' );
 
 /**
  * Prüft, ob ein Feld nicht in die Bestätigungs-Mail gehört.
@@ -170,10 +103,6 @@ function fbb_is_rate_limited( $email ) {
  * @param array  $fields  Geprüfte Formularfelder (Feldname => Wert).
  */
 function fbb_send_confirmation( $form_id, $fields ) {
-    if ( '1' !== get_option( FBB_OPTION, '1' ) ) {
-        return;
-    }
-
     // Eine nicht angehakte Checkbox wird nicht oder leer übermittelt.
     if ( ! is_array( $fields ) || empty( $fields[ FBB_COPY_FIELD ] ) ) {
         return;
@@ -217,7 +146,7 @@ function fbb_send_confirmation( $form_id, $fields ) {
     }
 
     if ( '' !== $angaben ) {
-        $message .= __( 'Ihre Angaben:', 'form-block-bestaetigung' ) . "\n" . $angaben . "\n";
+        $message .= __( 'Hier die Kopie Ihrer Angaben:', 'form-block-bestaetigung' ) . "\n" . $angaben . "\n";
     }
 
     $message .= __( 'Viele Grüße', 'form-block-bestaetigung' ) . "\n"

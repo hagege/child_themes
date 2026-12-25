@@ -4,7 +4,7 @@ Tags: contact form, form, email, confirmation
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,9 +12,7 @@ Sendet Absendern eines Form-Block-Formulars auf Wunsch eine Kopie ihrer Angaben 
 
 == Description ==
 
-Absender entscheiden über eine Checkbox im Formular, ob sie eine Bestätigungs-Mail mit ihren Angaben erhalten. Die Admin-Benachrichtigung bleibt unverändert.
-
-Unter „Einstellungen > Allgemein“ lässt sich der Versand für alle Formulare abschalten. Die Checkbox bleibt dabei im Formular sichtbar.
+Absender entscheiden über eine Checkbox im Formular, ob sie eine Bestätigungs-Mail mit ihren Angaben erhalten. Die Admin-Benachrichtigung bleibt unverändert. Das Plugin hat keine Einstellungsseite.
 
 Voraussetzungen im Formular:
 
@@ -32,10 +30,12 @@ Die Schutzmaßnahmen ersetzen keinen Spam-Schutz. Domains ohne www. werden nicht
 == Installation ==
 
 1. Plugin installieren und aktivieren.
-2. Im Formular die Checkbox „Kopie anfordern“ einfügen.
-3. Unter „Einstellungen > Allgemein“ die Option „Bestätigungs-Mail“ prüfen.
+2. In jedes gewünschte Formular die Checkbox „Kopie anfordern“ einfügen und die Seite speichern.
 
 == Changelog ==
+
+= 1.5.0 =
+* Entfernt: allgemeiner Schalter unter „Einstellungen > Allgemein“.
 
 = 1.4.0 =
 * Neu: Absender fordern die Kopie über eine Checkbox an.
@@ -55,5 +55,5 @@ Die Schutzmaßnahmen ersetzen keinen Spam-Schutz. Domains ohne www. werden nicht
 
 == Upgrade Notice ==
 
-= 1.4.0 =
-Bestätigungen werden nur noch verschickt, wenn das Formular die Checkbox „Kopie anfordern“ enthält und diese angehakt ist.
+= 1.5.0 =
+Der allgemeine Schalter entfällt. Auch wenn er ausgeschaltet war, werden bei angehakter Checkbox wieder Kopien verschickt.
