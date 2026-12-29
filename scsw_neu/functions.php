@@ -15,7 +15,7 @@ add_action( 'init', function () {
         'content'     => $content,
     ) );
 } );
-/** Load the narrow outline-button color exception in the front end and editor. */
+/** Load the focus halo and outline-button color exception in the front end and editor. */
 add_action( 'after_setup_theme', function () {
     add_editor_style( 'style.css' );
 } );

@@ -4,31 +4,67 @@ Theme URI: https://www.scsw1965.de/
 Description: Barrierebewusste Startseiten-Grundlage auf Basis von Ollie.
 Author: SC Schwimm-Club Attendorn 1965 e.V.
 Template: ollie
-Version: 1.2.4
+Version: 1.2.6
 Text Domain: scsw1965-child
 License: GPL-2.0-or-later
 */
 
-/* Buttons explicitly set to either green palette slug always keep dark text, even
-   when an older block has a saved white textColor attribute. Dark buttons are untouched. */
-.wp-block-button__link.has-verein-gruen-background-color,
-.wp-block-button__link.has-verein-gruen-background-color:hover,
-.wp-block-button__link.has-verein-gruen-background-color:focus,
-.wp-block-button__link.has-verein-gruen-background-color:active,
-.wp-block-button__link.has-verein-gruen-background-color:visited,
-.wp-block-button__link.has-primary-background-color,
-.wp-block-button__link.has-primary-background-color:hover,
-.wp-block-button__link.has-primary-background-color:focus,
-.wp-block-button__link.has-primary-background-color:active,
-.wp-block-button__link.has-primary-background-color:visited {
-	color: #111111 !important;
+/*
+ * Keep core buttons consistent on older WordPress versions too: theme.json
+ * pseudo-states are not emitted there, while preset color classes can use
+ * !important and otherwise defeat hover colors. Do not affect Ollie's
+ * intentional outline style.
+ */
+.wp-block-button:not(.is-style-outline) .wp-block-button__link {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
-/* Outline buttons are transparent: use their surrounding surface's text color. */
+/* Base green buttons, including links with saved WordPress color classes. */
+.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link,
+.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-verein-gruen-background-color,
+.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-primary-background-color {
+  background-color: #81d742 !important;
+  color: #111111 !important;
+}
+
+.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link:hover,
+.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-verein-gruen-background-color:hover,
+.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-primary-background-color:hover {
+  background-color: #111111 !important;
+  color: #81d742 !important;
+}
+
+/* Dark block-style variation: no permanent edge; invert only on hover. */
+.wp-block-button.is-style-dunkel .wp-block-button__link {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+}
+
+.wp-block-button.is-style-dunkel .wp-block-button__link:hover {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+}
+
+/* Keyboard-only focus indicator: dark edge on light, white halo on dark. */
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:focus-visible {
+  outline: 3px solid #111111 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+
+/* Preserve the theme's intentional transparent outline-button behavior. */
 .wp-block-button.is-style-outline .wp-block-button__link,
 .wp-block-button.is-style-outline .wp-block-button__link:hover,
 .wp-block-button.is-style-outline .wp-block-button__link:focus,
+.wp-block-button.is-style-outline .wp-block-button__link:focus-visible,
 .wp-block-button.is-style-outline .wp-block-button__link:active,
 .wp-block-button.is-style-outline .wp-block-button__link:visited {
-	color: inherit;
+  color: inherit;
 }
