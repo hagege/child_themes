@@ -1,0 +1,34 @@
+/*
+Theme Name: SC Schwimm-Club Attendorn 1965 Child
+Theme URI: https://www.scsw1965.de/
+Description: Barrierebewusste Startseiten-Grundlage auf Basis von Ollie.
+Author: SC Schwimm-Club Attendorn 1965 e.V.
+Template: ollie
+Version: 1.2.4
+Text Domain: scsw1965-child
+License: GPL-2.0-or-later
+*/
+
+/* Buttons explicitly set to either green palette slug always keep dark text, even
+   when an older block has a saved white textColor attribute. Dark buttons are untouched. */
+.wp-block-button__link.has-verein-gruen-background-color,
+.wp-block-button__link.has-verein-gruen-background-color:hover,
+.wp-block-button__link.has-verein-gruen-background-color:focus,
+.wp-block-button__link.has-verein-gruen-background-color:active,
+.wp-block-button__link.has-verein-gruen-background-color:visited,
+.wp-block-button__link.has-primary-background-color,
+.wp-block-button__link.has-primary-background-color:hover,
+.wp-block-button__link.has-primary-background-color:focus,
+.wp-block-button__link.has-primary-background-color:active,
+.wp-block-button__link.has-primary-background-color:visited {
+	color: #111111 !important;
+}
+
+/* Outline buttons are transparent: use their surrounding surface's text color. */
+.wp-block-button.is-style-outline .wp-block-button__link,
+.wp-block-button.is-style-outline .wp-block-button__link:hover,
+.wp-block-button.is-style-outline .wp-block-button__link:focus,
+.wp-block-button.is-style-outline .wp-block-button__link:active,
+.wp-block-button.is-style-outline .wp-block-button__link:visited {
+	color: inherit;
+}
