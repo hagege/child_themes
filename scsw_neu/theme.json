@@ -16,6 +16,11 @@
           "color": "#81d742"
         },
         {
+          "name": "Kursplan-Hellgrau",
+          "slug": "kursplan-hellgrau",
+          "color": "#f4f4f4"
+        },
+        {
           "name": "Schwarz auf Grün",
           "slug": "primary-accent",
           "color": "#111111"
@@ -296,18 +301,18 @@
       "button": {
         "color": {
           "background": "var:preset|color|verein-gruen",
-          "text": "#111111"
+          "text": "var:preset|color|main"
         },
         ":hover": {
           "color": {
-            "background": "#111111",
+            "background": "var:preset|color|main",
             "text": "var:preset|color|verein-gruen"
           }
         },
         ":focus-visible": {
           "color": {
             "background": "var:preset|color|verein-gruen",
-            "text": "#111111"
+            "text": "var:preset|color|main"
           }
         }
       }
@@ -322,18 +327,18 @@
         },
         "color": {
           "background": "var:preset|color|verein-gruen",
-          "text": "#111111"
+          "text": "var:preset|color|main"
         },
         ":hover": {
           "color": {
-            "background": "#111111",
+            "background": "var:preset|color|main",
             "text": "var:preset|color|verein-gruen"
           }
         },
         ":focus-visible": {
           "color": {
             "background": "var:preset|color|verein-gruen",
-            "text": "#111111"
+            "text": "var:preset|color|main"
           }
         }
       },

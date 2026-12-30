@@ -4,7 +4,7 @@ Theme URI: https://www.scsw1965.de/
 Description: Barrierebewusste Startseiten-Grundlage auf Basis von Ollie.
 Author: SC Schwimm-Club Attendorn 1965 e.V.
 Template: ollie
-Version: 1.2.6
+Version: 1.2.7
 Text Domain: scsw1965-child
 License: GPL-2.0-or-later
 */
@@ -25,26 +25,26 @@ License: GPL-2.0-or-later
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link,
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-verein-gruen-background-color,
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-primary-background-color {
-  background-color: #81d742 !important;
-  color: #111111 !important;
+  background-color: var(--wp--preset--color--primary) !important;
+  color: var(--wp--preset--color--main) !important;
 }
 
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link:hover,
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-verein-gruen-background-color:hover,
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-primary-background-color:hover {
-  background-color: #111111 !important;
-  color: #81d742 !important;
+  background-color: var(--wp--preset--color--main) !important;
+  color: var(--wp--preset--color--primary) !important;
 }
 
 /* Dark block-style variation: no permanent edge; invert only on hover. */
 .wp-block-button.is-style-dunkel .wp-block-button__link {
-  background-color: #111111 !important;
-  color: #ffffff !important;
+  background-color: var(--wp--preset--color--main) !important;
+  color: var(--wp--preset--color--base) !important;
 }
 
 .wp-block-button.is-style-dunkel .wp-block-button__link:hover {
-  background-color: #ffffff !important;
-  color: #111111 !important;
+  background-color: var(--wp--preset--color--base) !important;
+  color: var(--wp--preset--color--main) !important;
 }
 
 /* Keyboard-only focus indicator: dark edge on light, white halo on dark. */
@@ -54,9 +54,9 @@ License: GPL-2.0-or-later
 }
 
 .wp-block-button:not(.is-style-outline) .wp-block-button__link:focus-visible {
-  outline: 3px solid #111111 !important;
+  outline: 3px solid var(--wp--preset--color--main) !important;
   outline-offset: 3px !important;
-  box-shadow: 0 0 0 6px #ffffff !important;
+  box-shadow: 0 0 0 6px var(--wp--preset--color--base) !important;
 }
 
 /* Preserve the theme's intentional transparent outline-button behavior. */
