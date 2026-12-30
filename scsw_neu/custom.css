@@ -1,0 +1,30 @@
+/* Links in Navigation */
+
+.wp-block-navigation a:where(:not(.wp-element-button)):hover,
+.wp-block-navigation a:where(:not(.wp-element-button)):focus-visible {
+    text-decoration: none;
+    outline: 1px solid var(--wp--preset--color--main-accent);
+    outline-offset: 6px;
+    /* Abstand zwischen Menüpunkt und Rahmen */
+}
+
+/* kein Unterstrich im Menü bei aktivierter Seite */
+.wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container .current-menu-item>a,
+.wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container .has-child button:hover {
+    text-decoration: none;
+}
+
+/* Tabs beim Kursplan */
+@media (max-width: 640px) {
+    .wp-block-tabs.kursplan .wp-block-tab-list {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .wp-block-tabs.kursplan .wp-block-tab-list>button {
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+}
