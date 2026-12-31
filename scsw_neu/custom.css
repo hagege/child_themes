@@ -1,17 +1,97 @@
 /* Links in Navigation */
+.wp-block-navigation a:where(:not(.wp-element-button)) {
+    --rahmen-farbe: var(--wp--preset--color--main-accent);
+    --rahmen-staerke: 1px;
+    --rahmen-abstand: 6px;
+    /* Abstand zwischen Menüpunkt und Rahmen */
+    position: relative;
+}
 
 .wp-block-navigation a:where(:not(.wp-element-button)):hover,
 .wp-block-navigation a:where(:not(.wp-element-button)):focus-visible {
     text-decoration: none;
-    outline: 1px solid var(--wp--preset--color--main-accent);
-    outline-offset: 6px;
-    /* Abstand zwischen Menüpunkt und Rahmen */
+    outline: 1px solid transparent;
+    /* bleibt im Kontrastmodus von Windows sichtbar */
+    outline-offset: var(--rahmen-abstand);
+}
+
+.wp-block-navigation a:where(:not(.wp-element-button))::after {
+    --linie: linear-gradient(var(--rahmen-farbe), var(--rahmen-farbe));
+    content: "";
+    position: absolute;
+    inset: calc(var(--rahmen-abstand) * -1);
+    pointer-events: none;
+    background-image: var(--linie), var(--linie), var(--linie), var(--linie);
+    background-repeat: no-repeat;
+    /* Reihenfolge: links, oben, rechts, unten */
+    background-position: left bottom, left top, right top, right bottom;
+    background-size: var(--rahmen-staerke) 0, 0 var(--rahmen-staerke), var(--rahmen-staerke) 0, 0 var(--rahmen-staerke);
+}
+
+.wp-block-navigation a:where(:not(.wp-element-button)):hover::after,
+.wp-block-navigation a:where(:not(.wp-element-button)):focus-visible::after {
+    animation: rahmen-zeichnen 0.2s linear forwards;
+}
+
+@keyframes rahmen-zeichnen {
+    25% {
+        background-size: var(--rahmen-staerke) 100%, 0 var(--rahmen-staerke), var(--rahmen-staerke) 0, 0 var(--rahmen-staerke);
+    }
+
+    50% {
+        background-size: var(--rahmen-staerke) 100%, 100% var(--rahmen-staerke), var(--rahmen-staerke) 0, 0 var(--rahmen-staerke);
+    }
+
+    75% {
+        background-size: var(--rahmen-staerke) 100%, 100% var(--rahmen-staerke), var(--rahmen-staerke) 100%, 0 var(--rahmen-staerke);
+    }
+
+    100% {
+        background-size: var(--rahmen-staerke) 100%, 100% var(--rahmen-staerke), var(--rahmen-staerke) 100%, 100% var(--rahmen-staerke);
+    }
 }
 
 /* kein Unterstrich im Menü bei aktivierter Seite */
 .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container .current-menu-item>a,
 .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container .has-child button:hover {
     text-decoration: none;
+}
+
+/* Untermenü: Rahmen innerhalb des Menüpunkts, in Schriftfarbe */
+.wp-block-navigation .wp-block-navigation__submenu-container a:where(:not(.wp-element-button)) {
+    --rahmen-farbe: currentColor;
+    --rahmen-abstand: 0px;
+}
+
+.wp-block-navigation .wp-block-navigation__submenu-container a:where(:not(.wp-element-button)):hover,
+.wp-block-navigation .wp-block-navigation__submenu-container a:where(:not(.wp-element-button)):focus-visible {
+    outline-offset: -1px;
+}
+
+@media (min-width: 600px) {
+
+    /* Untermenü: gleich breiter schwarzer Rand rund um die Menüpunkte */
+    .wp-block-navigation .has-child .wp-block-navigation__submenu-container {
+        padding: 8px;
+    }
+
+    .wp-block-navigation .has-child .wp-block-navigation__submenu-container>.wp-block-navigation-item {
+        margin: 0;
+    }
+
+    /* Ollies Zusatzabstand unter dem letzten Untermenüpunkt entfernen */
+    .wp-block-navigation .has-child .wp-block-navigation__submenu-container>.wp-block-navigation-item:last-child {
+        padding-bottom: 0;
+    }
+}
+
+/* Ohne Animation, wenn weniger Bewegung gewünscht ist */
+@media (prefers-reduced-motion: reduce) {
+
+    .wp-block-navigation a:where(:not(.wp-element-button)):hover::after,
+    .wp-block-navigation a:where(:not(.wp-element-button)):focus-visible::after {
+        animation-duration: 1ms;
+    }
 }
 
 /* Tabs beim Kursplan */
