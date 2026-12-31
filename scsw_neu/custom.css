@@ -4,6 +4,7 @@
     --rahmen-staerke: 1px;
     --rahmen-abstand: 6px;
     /* Abstand zwischen Menüpunkt und Rahmen */
+    --animation-zeit: 0.4s;
     position: relative;
 }
 
@@ -30,7 +31,7 @@
 
 .wp-block-navigation a:where(:not(.wp-element-button)):hover::after,
 .wp-block-navigation a:where(:not(.wp-element-button)):focus-visible::after {
-    animation: rahmen-zeichnen 0.2s linear forwards;
+    animation: rahmen-zeichnen var(--animation-zeit) linear forwards;
 }
 
 @keyframes rahmen-zeichnen {
