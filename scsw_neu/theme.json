@@ -11,11 +11,6 @@
           "color": "#81d742"
         },
         {
-          "name": "Vereinsgrün",
-          "slug": "verein-gruen",
-          "color": "#81d742"
-        },
-        {
           "name": "Kursplan-Hellgrau",
           "slug": "kursplan-hellgrau",
           "color": "#f4f4f4"
@@ -71,6 +66,11 @@
           "color": "#111111"
         }
       ]
+    },
+    "custom": {
+      "fontWeight": {
+        "semi-bold": 700
+      }
     },
     "typography": {
       "fontFamilies": [
@@ -265,7 +265,7 @@
       "margin": true
     },
     "layout": {
-      "contentSize": "1260px",
+      "contentSize": "1024px",
       "wideSize": "1600px"
     }
   },
@@ -277,6 +277,7 @@
     "typography": {
       "fontFamily": "var:preset|font-family|primary",
       "fontSize": "var:preset|font-size|base",
+      "fontWeight": "400",
       "lineHeight": "1.55"
     },
     "elements": {
@@ -300,18 +301,18 @@
       },
       "button": {
         "color": {
-          "background": "var:preset|color|verein-gruen",
+          "background": "var:preset|color|primary",
           "text": "var:preset|color|main"
         },
         ":hover": {
           "color": {
             "background": "var:preset|color|main",
-            "text": "var:preset|color|verein-gruen"
+            "text": "var:preset|color|primary"
           }
         },
         ":focus-visible": {
           "color": {
-            "background": "var:preset|color|verein-gruen",
+            "background": "var:preset|color|primary",
             "text": "var:preset|color|main"
           }
         }
@@ -326,18 +327,18 @@
           "fontWeight": "700"
         },
         "color": {
-          "background": "var:preset|color|verein-gruen",
+          "background": "var:preset|color|primary",
           "text": "var:preset|color|main"
         },
         ":hover": {
           "color": {
             "background": "var:preset|color|main",
-            "text": "var:preset|color|verein-gruen"
+            "text": "var:preset|color|primary"
           }
         },
         ":focus-visible": {
           "color": {
-            "background": "var:preset|color|verein-gruen",
+            "background": "var:preset|color|primary",
             "text": "var:preset|color|main"
           }
         }

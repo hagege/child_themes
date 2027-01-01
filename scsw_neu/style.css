@@ -23,14 +23,12 @@ License: GPL-2.0-or-later
 
 /* Base green buttons, including links with saved WordPress color classes. */
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link,
-.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-verein-gruen-background-color,
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-primary-background-color {
   background-color: var(--wp--preset--color--primary) !important;
   color: var(--wp--preset--color--main) !important;
 }
 
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link:hover,
-.wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-verein-gruen-background-color:hover,
 .wp-block-button:not(.is-style-outline):not(.is-style-dunkel) .wp-block-button__link.has-primary-background-color:hover {
   background-color: var(--wp--preset--color--main) !important;
   color: var(--wp--preset--color--primary) !important;
